@@ -1,90 +1,82 @@
-# مِهْنِي · Mehni
+# Mehni
 
-منصة سعودية لإدارة المسار المهني — بناء سيرة ذاتية احترافية، تحليلها، اقتراح مسارات وظيفية، ومطابقتها مع الوظائف.
+A Saudi career platform for building, analyzing, and tailoring CVs, with career-path recommendations and AI-powered mock interviews.
 
-## المميزات
+## Features
 
-- **بناء السيرة الذاتية**: قوالب متعددة، تخطيطات احترافية، تصدير PDF
-- **تحليل وتقييم**: مؤشر ATS، تنبيه على النقاط الضعيفة، اقتراحات تحسين
-- **مسارات مهنية**: توصيات حسب الخلفية والمهارات
-- **مطابقة الوظائف**: مقارنة السيرة الذاتية مع وصف الوظيفة وتعديلها لتناسبها
-- **مقابلة تدريبية**: تدريب تفاعلي على أسئلة الـ HR والتقني
-- **لوحة تحكم للأدمن**: إدارة المستخدمين، الإعدادات، الإحصائيات، خطط الاشتراك
-- **ثنائي اللغة**: عربي + إنجليزي
+- **CV Builder** — multiple templates, professional layouts, PDF export
+- **ATS Analysis & Scoring** — weakness detection and improvement suggestions
+- **Career Paths** — recommendations based on background and skills
+- **Job Matching** — compare a CV against a job description and tailor it to fit
+- **Mock Interviews** — interactive HR and technical question practice
+- **Admin Dashboard** — user management, settings, analytics, subscription plans
+- **Bilingual** — Arabic + English
 
-## التقنيات
+## Tech Stack
 
 - **Framework**: Next.js 16 (App Router) + React 19
-- **اللغة**: TypeScript
-- **التنسيق**: Tailwind CSS 4 + shadcn/ui
-- **قاعدة البيانات**: PostgreSQL عبر Supabase + Prisma
-- **المصادقة**: NextAuth + Clerk
-- **الذكاء الاصطناعي**: Anthropic Claude + Google Gemini
-- **الدفع**: Telr
-- **الاستضافة**: Vercel + Supabase
+- **Language**: TypeScript
+- **Styling**: Tailwind CSS 4 + shadcn/ui
+- **Database**: PostgreSQL (Supabase) + Prisma
+- **Auth**: NextAuth + Clerk
+- **AI**: Anthropic Claude + Google Gemini
+- **Payments**: Telr
+- **Hosting**: Vercel + Supabase
 
-## التشغيل المحلي
+## Getting Started
 
-### المتطلبات
+### Requirements
 
 - Node.js 20+
-- حساب Supabase (للقاعدة)
-- مفاتيح API: Claude، Gemini، Clerk
+- Supabase account (database)
+- API keys: Claude, Gemini, Clerk
 
-### الخطوات
+### Setup
 
 ```bash
-# نسخ المستودع
 git clone https://github.com/Wholorp/mehni-platform.git
 cd mehni-platform
 
-# تثبيت التبعيات
 npm install
 
-# نسخ ملف البيئة وتعبئته
 cp .env.example .env
+# fill in the values
 
-# توليد Prisma client + تطبيق المخطط
 npx prisma generate
 npx prisma db push
 
-# تشغيل الخادم
 npm run dev
 ```
 
-افتح [http://localhost:3000](http://localhost:3000).
+Open [http://localhost:3000](http://localhost:3000).
 
-## المتغيرات البيئية
+## Environment Variables
 
-راجع `.env.example` للقائمة الكاملة. الأساسية:
+See `.env.example` for the full list. Key ones:
 
-- `DATABASE_URL` و `DIRECT_URL` — Postgres connection
-- `NEXTAUTH_URL` و `AUTH_SECRET`
-- مفاتيح Claude / Gemini للذكاء الاصطناعي
-- مفاتيح Supabase للتخزين
+- `DATABASE_URL`, `DIRECT_URL` — Postgres connection
+- `NEXTAUTH_URL`, `AUTH_SECRET`
+- Claude / Gemini API keys
+- Supabase storage keys
 
-## بنية المشروع
+## Project Structure
 
 ```
 src/
-  app/              صفحات Next.js + API routes
-  components/       مكونات الواجهة
-  services/         منطق الأعمال (parsing, scoring, tailoring...)
-  lib/              أدوات مشتركة (auth, db, ai clients)
+  app/              Next.js pages + API routes
+  components/       UI components
+  services/         Business logic (parsing, scoring, tailoring...)
+  lib/              Shared utilities (auth, db, AI clients)
 prisma/
-  schema.prisma     مخطط قاعدة البيانات
-scripts/            سكربتات إدارية
+  schema.prisma     Database schema
+scripts/            Admin scripts
 ```
 
-## السكربتات
+## Scripts
 
 ```bash
-npm run dev        تطوير
-npm run build      بناء للإنتاج
-npm run start      تشغيل النسخة المبنية
-npm run lint       فحص الكود
+npm run dev        development server
+npm run build      production build
+npm run start      run production build
+npm run lint       lint code
 ```
-
-## الترخيص
-
-ملكية خاصة. جميع الحقوق محفوظة.
