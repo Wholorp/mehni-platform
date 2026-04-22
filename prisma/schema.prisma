@@ -1,0 +1,403 @@
+generator client {
+  provider        = "prisma-client-js"
+  previewFeatures = ["driverAdapters"]
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ─── Enums ───────────────────────────────────────────────────────────────────
+
+enum Plan {
+  FREE
+  PRO
+  ENTERPRISE
+}
+
+enum UserRole {
+  USER
+  ADMIN
+}
+
+enum JobStatus {
+  SAVED
+  APPLIED
+  INTERVIEW
+  OFFER
+  REJECTED
+  ACCEPTED
+}
+
+enum AnalysisType {
+  CV_ANALYSIS
+  JOB_MATCH
+  LINKEDIN
+  EMPLOYABILITY
+}
+
+// ─── Models ──────────────────────────────────────────────────────────────────
+
+model User {
+  id                   String              @id @default(cuid())
+  email                String              @unique
+  name                 String?
+  nameAr               String?
+  password             String?
+  passwordResetToken   String?             @unique
+  passwordResetAt      DateTime?
+  passwordResetExpires DateTime?
+  plan                 Plan                @default(FREE)
+  role                 UserRole            @default(USER)
+  sessions             Session[]
+  cvs                  CV[]
+  jobs                 Job[]
+  analyses             Analysis[]
+  linkedinScores       LinkedInAnalysis[]
+  employability        EmployabilityScore?
+  interviews           Interview[]
+  auditLogs            AuditLog[]
+  subscriptions        Subscription[]
+  payments             Payment[]
+  createdAt            DateTime            @default(now())
+  updatedAt            DateTime            @updatedAt
+
+  @@index([role, plan])
+}
+
+model AuditLog {
+  id        String   @id @default(cuid())
+  adminId   String
+  admin     User     @relation(fields: [adminId], references: [id], onDelete: Cascade)
+  action    String
+  targetId  String?
+  changes   Json?
+  createdAt DateTime @default(now())
+
+  @@index([adminId, createdAt])
+  @@index([action])
+}
+
+enum InterviewStatus {
+  ACTIVE
+  COMPLETED
+  ABANDONED
+}
+
+enum InterviewStage {
+  HR_WARMUP
+  CV_BASED
+  ROLE_BASED
+  FOLLOW_UP
+  DONE
+}
+
+enum InterviewMode {
+  PRACTICE
+  EXAM
+}
+
+model Interview {
+  id              String          @id @default(cuid())
+  userId          String
+  user            User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  cvId            String?
+  language        String // "ar" | "en"
+  targetRole      String?
+  experienceLevel String? // fresh | junior | mid | senior
+  mode            InterviewMode   @default(PRACTICE)
+  status          InterviewStatus @default(ACTIVE)
+  stage           InterviewStage  @default(HR_WARMUP)
+  cvSnapshot      Json?
+  turns           InterviewTurn[]
+  finalReport     Json?
+  createdAt       DateTime        @default(now())
+  updatedAt       DateTime        @updatedAt
+
+  @@index([userId, createdAt])
+  @@index([userId, status])
+}
+
+model InterviewTurn {
+  id           String         @id @default(cuid())
+  interviewId  String
+  interview    Interview      @relation(fields: [interviewId], references: [id], onDelete: Cascade)
+  index        Int
+  stage        InterviewStage
+  questionKind String // hr_warmup | five_year | cv_direct | cv_validation | cv_gap | role_scenario | follow_up
+  question     String         @db.Text
+  answer       String?        @db.Text
+  feedback     Json?
+  scores       Json?
+  createdAt    DateTime       @default(now())
+
+  @@index([interviewId])
+}
+
+// Auth.js / custom auth session store
+model Session {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  token     String   @unique
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  @@index([expiresAt])
+}
+
+model CV {
+  id               String        @id @default(cuid())
+  userId           String
+  user             User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title            String
+  originalFileUrl  String?
+  parsedContent    Json?
+  atsScore         Int?
+  structureScore   Int?
+  contentScore     Int?
+  keywordScore     Int?
+  experienceScore  Int?
+  roleFitScore     Int?
+  saudiMarketScore Int?
+  overallScore     Int?
+  scoreHistory     Json          @default("[]")
+  issues           Json          @default("[]")
+  fixes            Json          @default("[]")
+  language         String        @default("ar")
+  version          Int           @default(1)
+  isProcessing     Boolean       @default(false)
+  processingError  String?
+  skillsFlat       String[]      @default([])
+  deletedAt        DateTime?
+  analyses         Analysis[]
+  matchResults     MatchResult[]
+  tailoredCVs      TailoredCV[]
+  createdAt        DateTime      @default(now())
+  updatedAt        DateTime      @updatedAt
+
+  @@index([userId, deletedAt])
+  @@index([skillsFlat])
+}
+
+model Job {
+  id            String        @id @default(cuid())
+  userId        String
+  user          User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title         String
+  company       String?
+  description   String        @db.Text
+  extractedData Json?
+  status        JobStatus     @default(SAVED)
+  appliedAt     DateTime?
+  cvUsedId      String?
+  notes         String?
+  matchResults  MatchResult[]
+  tailoredCVs   TailoredCV[]
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+}
+
+model Analysis {
+  id        String       @id @default(cuid())
+  cvId      String
+  cv        CV           @relation(fields: [cvId], references: [id], onDelete: Cascade)
+  userId    String
+  user      User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  type      AnalysisType
+  result    Json
+  createdAt DateTime     @default(now())
+}
+
+model MatchResult {
+  id            String   @id @default(cuid())
+  cvId          String
+  cv            CV       @relation(fields: [cvId], references: [id], onDelete: Cascade)
+  jobId         String
+  job           Job      @relation(fields: [jobId], references: [id], onDelete: Cascade)
+  matchScore    Int
+  strengths     Json     @default("[]")
+  gaps          Json     @default("[]")
+  missingSkills Json     @default("[]")
+  gapAnalysis   Json     @default("{}")
+  createdAt     DateTime @default(now())
+}
+
+model TailoredCV {
+  id           String   @id @default(cuid())
+  originalCvId String
+  originalCv   CV       @relation(fields: [originalCvId], references: [id], onDelete: Cascade)
+  jobId        String
+  job          Job      @relation(fields: [jobId], references: [id], onDelete: Cascade)
+  content      Json
+  fileUrl      String?
+  createdAt    DateTime @default(now())
+}
+
+model Certification {
+  id             String   @id @default(cuid())
+  name           String
+  nameAr         String?
+  acronym        String?
+  provider       String
+  providerAr     String?
+  field          String // IT, Marketing, HR, Accounting, Finance, MGMT, MIS, ProjectManagement, Hospitality
+  level          String // beginner, intermediate, advanced, professional, all
+  skills         String[]
+  targetRoles    String[]
+  description    String?
+  descriptionAr  String?
+  priceSAR       Float?
+  language       String   @default("English")
+  url            String?
+  saudiRelevance Int      @default(5) // 1-10
+  isVerified     Boolean  @default(true)
+  isFree         Boolean  @default(false)
+  sourceFile     String? // which PDF it came from
+  createdAt      DateTime @default(now())
+
+  @@index([field])
+  @@index([level])
+  @@index([skills])
+}
+
+model LinkedInAnalysis {
+  id          String   @id @default(cuid())
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  url         String
+  score       Int
+  issues      Json     @default("[]")
+  suggestions Json     @default("[]")
+  rawContent  String?  @db.Text
+  createdAt   DateTime @default(now())
+}
+
+model CareerPathTemplate {
+  slug             String    @id
+  nameAr           String
+  nameEn           String
+  category         String // engineering | tech | business | health | finance | education | creative | hospitality | legal | logistics
+  degreeAffinity   Json // { "computer-science": 10, "software-engineering": 9, ... } (0-10)
+  signals          Json // [{ source, needle, weight, labelAr }]
+  nextStepsAr      String[]  @default([])
+  saudiEmployers   String[]  @default([]) // ["Aramco","STC","PIF",...]
+  saudiSalaryRange String?
+  source           String    @default("curated") // curated | ai-generated
+  verifiedAt       DateTime?
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+
+  @@index([category])
+  @@index([source])
+}
+
+model AiPathCache {
+  id         String   @id @default(cuid())
+  cacheKey   String   @unique
+  degree     String
+  major      String
+  resultJson Json
+  hitCount   Int      @default(0)
+  lastUsedAt DateTime @default(now())
+  createdAt  DateTime @default(now())
+}
+
+model EmployabilityScore {
+  id              String   @id @default(cuid())
+  userId          String   @unique
+  user            User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  score           Int
+  cvScore         Int?
+  linkedinScore   Int?
+  skillsScore     Int?
+  certScore       Int?
+  blockers        Json     @default("[]")
+  improvementPlan Json     @default("{}")
+  careerPaths     Json     @default("[]")
+  updatedAt       DateTime @updatedAt
+}
+
+// ─── Subscriptions & Payments ────────────────────────────────────────────────
+
+enum SubscriptionStatus {
+  ACTIVE
+  CANCELLED
+  EXPIRED
+  PAST_DUE
+}
+
+model Subscription {
+  id                 String             @id @default(cuid())
+  userId             String
+  user               User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+  plan               Plan
+  status             SubscriptionStatus @default(ACTIVE)
+  telrAgreementId    String?
+  currentPeriodStart DateTime
+  currentPeriodEnd   DateTime
+  cancelledAt        DateTime?
+  payments           Payment[]
+  createdAt          DateTime           @default(now())
+  updatedAt          DateTime           @updatedAt
+
+  @@index([userId, status])
+  @@index([currentPeriodEnd])
+}
+
+model Payment {
+  id             String        @id @default(cuid())
+  userId         String
+  user           User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  subscriptionId String?
+  subscription   Subscription? @relation(fields: [subscriptionId], references: [id], onDelete: SetNull)
+  telrOrderRef   String?       @unique
+  telrTranRef    String?
+  cartId         String        @unique
+  amount         Float
+  currency       String        @default("SAR")
+  status         String        @default("pending")
+  plan           Plan
+  metadata       Json?
+  paidAt         DateTime?
+  createdAt      DateTime      @default(now())
+
+  @@index([userId, createdAt])
+  @@index([status])
+}
+
+model SystemSetting {
+  key       String   @id
+  value     String   @db.Text
+  updatedAt DateTime @updatedAt
+}
+
+model UsageLog {
+  id        String   @id @default(cuid())
+  userId    String
+  feature   String
+  metadata  Json?
+  createdAt DateTime @default(now())
+
+  @@index([userId, feature, createdAt])
+}
+
+// ─── Conferences & Meetings (Saudi market) ───────────────────────────────────
+
+model Conference {
+  id          String   @id @default(cuid())
+  slug        String   @unique
+  nameAr      String
+  specialties String[] // degree slugs from career-paths mapping
+  frequency   String // "سنوي", "كل سنتين", etc
+  monthAr     String? // يناير, فبراير, ...
+  city        String? // الرياض, جدة, ...
+  hasCert     Boolean  @default(false)
+  certType    String? // CME, PDU, SHRM, CPD, ...
+  notesAr     String   @db.Text
+  source      String   @default("curated") // curated | ai-generated
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([specialties])
+}

@@ -1,0 +1,167 @@
+[
+  {
+    "name": "AWS Certified Solutions Architect",
+    "nameAr": "مهندس الحلول المعتمد من AWS",
+    "provider": "Amazon Web Services",
+    "providerAr": "أمازون ويب سيرفيسز",
+    "skills": ["cloud", "aws", "architecture", "devops", "infrastructure"],
+    "industry": "Technology",
+    "level": "intermediate",
+    "url": "https://aws.amazon.com/certification/certified-solutions-architect-associate/",
+    "saudiRelevance": 95
+  },
+  {
+    "name": "Google Project Management Certificate",
+    "nameAr": "شهادة إدارة المشاريع من Google",
+    "provider": "Google / Coursera",
+    "providerAr": "جوجل / كورسيرا",
+    "skills": ["project management", "agile", "scrum", "pmp"],
+    "industry": "General",
+    "level": "beginner",
+    "url": "https://grow.google/certificates/project-management/",
+    "saudiRelevance": 88
+  },
+  {
+    "name": "PMP — Project Management Professional",
+    "nameAr": "محترف إدارة المشاريع PMP",
+    "provider": "Project Management Institute (PMI)",
+    "providerAr": "معهد إدارة المشاريع",
+    "skills": ["project management", "leadership", "risk management", "pmp"],
+    "industry": "General",
+    "level": "advanced",
+    "url": "https://www.pmi.org/certifications/project-management-pmp",
+    "saudiRelevance": 95
+  },
+  {
+    "name": "Microsoft Azure Fundamentals (AZ-900)",
+    "nameAr": "أساسيات Microsoft Azure",
+    "provider": "Microsoft",
+    "providerAr": "مايكروسوفت",
+    "skills": ["cloud", "azure", "microsoft", "infrastructure"],
+    "industry": "Technology",
+    "level": "beginner",
+    "url": "https://learn.microsoft.com/en-us/certifications/azure-fundamentals/",
+    "saudiRelevance": 90
+  },
+  {
+    "name": "Certified Data Analyst — Google",
+    "nameAr": "محلل البيانات المعتمد من Google",
+    "provider": "Google / Coursera",
+    "providerAr": "جوجل / كورسيرا",
+    "skills": ["data analysis", "sql", "python", "tableau", "excel", "spreadsheet"],
+    "industry": "Technology",
+    "level": "beginner",
+    "url": "https://grow.google/certificates/data-analytics/",
+    "saudiRelevance": 85
+  },
+  {
+    "name": "Certified Scrum Master (CSM)",
+    "nameAr": "سكرم ماستر المعتمد",
+    "provider": "Scrum Alliance",
+    "providerAr": "تحالف سكرم",
+    "skills": ["scrum", "agile", "project management", "team leadership"],
+    "industry": "Technology",
+    "level": "intermediate",
+    "url": "https://www.scrumalliance.org/get-certified/scrum-master-track/certified-scrummaster",
+    "saudiRelevance": 82
+  },
+  {
+    "name": "Saudi Digital Academy — Data Science Bootcamp",
+    "nameAr": "أكاديمية السعودية الرقمية — معسكر علم البيانات",
+    "provider": "Saudi Digital Academy",
+    "providerAr": "الأكاديمية السعودية الرقمية",
+    "skills": ["data science", "machine learning", "python", "ai"],
+    "industry": "Technology",
+    "level": "intermediate",
+    "url": "https://sda.edu.sa/",
+    "saudiRelevance": 100
+  },
+  {
+    "name": "CPA — Certified Public Accountant",
+    "nameAr": "المحاسب القانوني المعتمد CPA",
+    "provider": "AICPA",
+    "providerAr": "المعهد الأمريكي للمحاسبين القانونيين",
+    "skills": ["accounting", "finance", "audit", "tax", "financial reporting"],
+    "industry": "Finance",
+    "level": "advanced",
+    "url": "https://www.aicpa.org/",
+    "saudiRelevance": 88
+  },
+  {
+    "name": "CFA — Chartered Financial Analyst",
+    "nameAr": "المحلل المالي المعتمد CFA",
+    "provider": "CFA Institute",
+    "providerAr": "معهد المحللين الماليين",
+    "skills": ["finance", "investment", "financial analysis", "portfolio management"],
+    "industry": "Finance",
+    "level": "advanced",
+    "url": "https://www.cfainstitute.org/",
+    "saudiRelevance": 92
+  },
+  {
+    "name": "SHRM-CP — HR Certified Professional",
+    "nameAr": "محترف الموارد البشرية المعتمد SHRM",
+    "provider": "SHRM",
+    "providerAr": "جمعية إدارة الموارد البشرية",
+    "skills": ["hr", "human resources", "recruitment", "talent management", "compensation"],
+    "industry": "Human Resources",
+    "level": "intermediate",
+    "url": "https://www.shrm.org/credentials/certifications/shrm-cp",
+    "saudiRelevance": 85
+  },
+  {
+    "name": "Google UX Design Certificate",
+    "nameAr": "شهادة تصميم تجربة المستخدم من Google",
+    "provider": "Google / Coursera",
+    "providerAr": "جوجل / كورسيرا",
+    "skills": ["ux", "ui", "design", "figma", "user research", "prototyping"],
+    "industry": "Technology",
+    "level": "beginner",
+    "url": "https://grow.google/certificates/ux-design/",
+    "saudiRelevance": 80
+  },
+  {
+    "name": "Meta Front-End Developer Certificate",
+    "nameAr": "شهادة مطور الواجهات من Meta",
+    "provider": "Meta / Coursera",
+    "providerAr": "ميتا / كورسيرا",
+    "skills": ["react", "javascript", "html", "css", "frontend", "web development"],
+    "industry": "Technology",
+    "level": "beginner",
+    "url": "https://www.coursera.org/professional-certificates/meta-front-end-developer",
+    "saudiRelevance": 82
+  },
+  {
+    "name": "CompTIA Security+",
+    "nameAr": "شهادة CompTIA Security+",
+    "provider": "CompTIA",
+    "providerAr": "كومبتيا",
+    "skills": ["cybersecurity", "network security", "security", "it security"],
+    "industry": "Technology",
+    "level": "intermediate",
+    "url": "https://www.comptia.org/certifications/security",
+    "saudiRelevance": 88
+  },
+  {
+    "name": "Professional in Digital Marketing — Meta",
+    "nameAr": "محترف التسويق الرقمي من Meta",
+    "provider": "Meta Blueprint",
+    "providerAr": "ميتا بلوبرينت",
+    "skills": ["digital marketing", "social media", "advertising", "facebook ads", "instagram"],
+    "industry": "Marketing",
+    "level": "intermediate",
+    "url": "https://www.facebook.com/business/learn/certification",
+    "saudiRelevance": 85
+  },
+  {
+    "name": "Lean Six Sigma Green Belt",
+    "nameAr": "الحزام الأخضر لـ Lean Six Sigma",
+    "provider": "ASQ / IASSC",
+    "providerAr": "جمعية الجودة الأمريكية",
+    "skills": ["process improvement", "lean", "six sigma", "quality management", "operations"],
+    "industry": "Operations",
+    "level": "intermediate",
+    "url": "https://www.iassc.org/six-sigma-certification/",
+    "saudiRelevance": 87
+  }
+]
